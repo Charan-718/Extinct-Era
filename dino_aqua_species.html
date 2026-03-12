@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqua Species</title>
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font: Creepster -->
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <link href="css/animal_searchbar.css" rel="stylesheet">
+    <link href="css/dino_land_species.css" rel="stylesheet">
+
+    <script src="dino_navbar.js"></script>
+    <style>
+      body{
+        background-color: #f5e6cc !important;/*#eae2b7*/
+      }
+      .species-info-div {
+        color: white;
+        background-image: linear-gradient(135deg, #073b4c, #003459,#29335c);
+      }
+      .species-info-div-2{
+        background-color: #05668d;
+        color: white;
+      }
+      .species-heading{
+        background: linear-gradient(120deg, #64b5f6,#1565c0,#2196f3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    .search-wrapper .form-control {
+        border: 2px solid #1565c0;
+        color: #2196f3;
+        box-shadow: 0 2px 8px #073b4c;
+    }
+    
+    .search-wrapper .form-control::placeholder {
+        color: #2196f3;
+    }
+    
+    .search-wrapper .form-control:focus {
+        border-color: #1565c0;
+        box-shadow: 0 2px 12px #073b4c;
+    }
+    </style>
+
+  </head>
+<body class="page-bg">
+  <div class="container pl-5 pr-5">
+    <div class="row g-4" id="everySpecies">
+      
+      <h1 class="col-lg-4 species-heading mt-5 mb-2">Aqua Species</h1>
+      <div class="col-lg-6 search-wrapper mt-5 mb-2">
+        <input type="text" class="form-control" id="search-input" placeholder="Search for species..." aria-label="Search">
+      </div>
+    </div>
+    <div id="results-container">
+      <!-- Search results will be populated here by JavaScript -->
+  </div>
+  </div>
+  <script type="module" src="dino_land_species.js"></script>
+  <script type="module" src="aqua_species_data.js"></script>
+</body>
+</html>

@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extinct Species Quiz</title>
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font: Creepster and Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <link href="dino_quiz.css" rel="stylesheet">
+
+
+    <script src="dino_navbar.js"></script>
+</head>
+
+<body>
+  <div class="quiz-container">
+    <!-- Quiz Header -->
+    <div class="quiz-header">
+      <h1 class="quiz-title">Extinct Species Challenge</h1>
+      <p class="quiz-subtitle">Test your knowledge about ancient creatures that once roamed our planet</p>
+      
+      <!-- Progress Bar -->
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar" style="width: 0%"></div>
+      </div>
+    </div>
+    
+    <!-- Quiz Content -->
+    <div id="quiz-content">
+      <!-- Questions will be loaded here -->
+    </div>
+    
+    <!-- Quiz Navigation -->
+    <div class="quiz-navigation">
+      <button id="prev-btn" class="nav-button btn-prev" style="visibility: hidden;">Previous</button>
+      <button id="next-btn" class="nav-button btn-next">Next Question</button>
+    </div>
+    
+    <!-- Achievement Banner -->
+    <div id="achievement-banner" class="achievement-banner">
+      <div class="achievement-icon">🏆</div>
+      <div class="achievement-text">Achievement Unlocked: Dinosaur Expert!</div>
+    </div>
+  </div>
+
+  <script>
+    // Quiz data
+    const quizQuestions = [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question: "Which dinosaur is considered to be the largest carnivore that ever lived on land?",
+        options: [
+          "Tyrannosaurus Rex",
+          "Spinosaurus",
+          "Giganotosaurus",
+          "Allosaurus"
+        ],
+        correctAnswer: 1,
+        explanation: "Spinosaurus is currently considered the largest carnivorous dinosaur, measuring up to 50-59 feet in length and weighing 7-20 tons."
+      },
+      {
+        id: 2,
+        type: "timeline",
+        question: "When did the Tyrannosaurus Rex live during the Late Cretaceous period?",
+        min: 100,
+        max: 60,
+        unit: "Million Years Ago",
+        correctAnswer: 68,
+        tolerance: 4,
+        explanation: "Tyrannosaurus Rex lived approximately 68-66 million years ago during the very end of the Cretaceous Period."
+      },
+      {
+        id: 3,
+        type: "image-selection",
+        question: "Which of these fossils belongs to a Triceratops?",
+        options: [
+          {
+            image: "/api/placeholder/400/300",
+            caption: "Fossil A"
+          },
+          {
+            image: "/api/placeholder/400/300",
+            caption: "Fossil B"
+          },
+          {
+            image: "/api/placeholder/400/300",
+            caption: "Fossil C"
+          },
+          {
+            image: "/api/placeholder/400/300",
+            caption: "Fossil D"
+          }
+        ],
+        correctAnswer: 2,
+        explanation: "Fossil C shows the distinctive three-horned skull and neck frill that characterizes Triceratops."
+      },
+      {
+        id: 4,
+        type: "match-pairs",
+        question: "Match each extinct species with its correct time period:",
+        pairs: [
+          {
+            left: "Tyrannosaurus Rex",
+            right: "Late Cretaceous"
+          },
+          {
+            left: "Stegosaurus",
+            right: "Late Jurassic"
+          },
+          {
+            left: "Dimetrodon",
+            right: "Permian"
+          },
+          {
+            left: "Woolly Mammoth",
+            right: "Pleistocene"
+          }
+        ],
+        explanation: "Understanding the correct geological time periods helps place extinct species in their proper historical context."
+      },
+      {
+        id: 5,
+        type: "multiple-choice",
+        question: "What was the primary cause of the extinction event that killed the non-avian dinosaurs?",
+        options: [
+          "Massive volcanic eruptions",
+          "Asteroid impact",
+          "Climate change",
+          "Disease outbreak"
+        ],
+        correctAnswer: 1,
+        explanation: "The Cretaceous-Paleogene extinction event was primarily caused by an asteroid impact approximately 66 million years ago."
+      },
+      {
+        id: 6,
+        type: "fossil-assembly",
+        question: "Assemble the Velociraptor skeleton by dragging the fossil parts to their correct positions",
+        targetImage: "/api/placeholder/500/300",
+        parts: [
+          {
+            id: "skull",
+            image: "/api/placeholder/100/100",
+            correctPosition: { x: 50, y: 50 }
+          },
+          {
+            id: "ribcage",
+            image: "/api/placeholder/100/100",
+            correctPosition: { x: 150, y: 150 }
+          },
+          {
+            id: "legs",
+            image: "/api/placeholder/100/100",
+            correctPosition: { x: 250, y: 200 }
+          },
+          {
+            id: "tail",
+            image: "/api/placeholder/100/100",
+            correctPosition: { x: 350, y: 120 }
+          }
+        ],
+        tolerance: 30,
+        explanation: "Velociraptors had a distinctive skeleton with a curved neck, sharp teeth, and their famous sickle-shaped claws on their feet."
+      }
+    ];
+
+    // Quiz state
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let quizStarted = false;
+    let quizCompleted = false;
+    let score = 0;
+
+    // DOM elements
+    const quizContent = document.getElementById("quiz-content");
+    const progressBar = document.querySelector(".quiz-progress-bar");
+    const prevButton = document.getElementById("prev-btn");
+    const nextButton = document.getElementById("next-btn");
+    const achievementBanner = document.getElementById("achievement-banner");
+
+    // Initialize quiz
+    document.addEventListener("DOMContentLoaded", () => {
+      initQuiz();
+    });
+
+    function initQuiz() {
+      quizStarted = true;
+      loadQuestion(currentQuestionIndex);
+      updateProgress();
+      
+      // Event listeners for navigation
+      prevButton.addEventListener("click", goToPreviousQuestion);
+      nextButton.addEventListener("click", goToNextQuestion);
+    }
+
+    function loadQuestion(index) {
+      const question = quizQuestions[index];
+      let questionHTML = "";
+      
+      // Generate question HTML based on type
+      switch(question.type) {
+        case "multiple-choice":
+          questionHTML = createMultipleChoiceQuestion(question, index);
+          break;
+        case "timeline":
+          questionHTML = createTimelineQuestion(question, index);
+          break;
+        case "image-selection":
+          questionHTML = createImageSelectionQuestion(question, index);
+          break;
+        case "match-pairs":
+          questionHTML = createMatchPairsQuestion(question, index);
+          break;
+        case "fossil-assembly":
+          questionHTML = createFossilAssemblyQuestion(question, index);
+          break;
+        default:
+          questionHTML = "<p>Question type not supported</p>";
+      }
+      
+      quizContent.innerHTML = questionHTML;
+      
+      // Add event listeners based on question type
+      addQuestionEventListeners(question);
+      
+      // Update navigation buttons
+      updateNavigationButtons();
+      
+      // Animation
+      quizContent.classList.add("fade-in");
+      setTimeout(() => {
+        quizContent.classList.remove("fade-in");
+      }, 500);
+    }
+
+    function createMultipleChoiceQuestion(question, index) {
+      const userAnswer = userAnswers[index] !== undefined ? userAnswers[index] : null;
+      
+      let optionsHTML = "";
+      question.options.forEach((option, optionIndex) => {
+        const isSelected = userAnswer === optionIndex;
+        optionsHTML += `
+          <div class="option-item ${isSelected ? 'selected' : ''}" data-index="${optionIndex}">
+            <div class="option-marker">${String.fromCharCode(65 + optionIndex)}</div>
+            <div class="option-text">${option}</div>
+          </div>
+        `;
+      });
+      
+      return `
+        <div class="quiz-card">
+          <span class="question-counter">Question ${index + 1}/${quizQuestions.length}</span>
+          <div class="quiz-question">
+            <h3 class="question-text">${question.question}</h3>
+          </div>
+          <div class="quiz-options">
+            ${optionsHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function createTimelineQuestion(question, index) {
+      const userAnswer = userAnswers[index] !== undefined ? userAnswers[index] : Math.floor((question.max + question.min) / 2);
+      const position = ((userAnswer - question.min) / (question.max - question.min)) * 100;
+      
+      // Create era markers
+      const range = question.max - question.min;
+      const step = range / 4;
+      let eraMarkersHTML = "";
+      
+      for (let i = 0; i <= 4; i++) {
+        const value = question.min + (step * i);
+        eraMarkersHTML += `
+          <div class="era-marker">
+            <div class="era-label">${value} MYA</div>
+          </div>
+        `;
+      }
+      
+      return `
+        <div class="quiz-card">
+          <span class="question-counter">Question ${index + 1}/${quizQuestions.length}</span>
+          <div class="quiz-question">
+            <h3 class="question-text">${question.question}</h3>
+          </div>
+          <div class="quiz-options">
+            <div class="timeline-slider">
+              <div class="timeline-eras">
+                ${eraMarkersHTML}
+              </div>
+              <div class="timeline-handle" style="left: ${position}%" data-value="${userAnswer}"></div>
+            </div>
+            <div class="timeline-value">${userAnswer} ${question.unit}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createImageSelectionQuestion(question, index) {
+      const userAnswer = userAnswers[index] !== undefined ? userAnswers[index] : null;
+      
+      let imagesHTML = "";
+      question.options.forEach((option, optionIndex) => {
+        const isSelected = userAnswer === optionIndex;
+        imagesHTML += `
+          <div class="image-option ${isSelected ? 'selected' : ''}" data-index="${optionIndex}">
+            <img src="${option.image}" alt="Option ${optionIndex + 1}">
+            <div class="image-caption">${option.caption}</div>
+          </div>
+        `;
+      });
+      
+      return `
+        <div class="quiz-card">
+          <span class="question-counter">Question ${index + 1}/${quizQuestions.length}</span>
+          <div class="quiz-question">
+            <h3 class="question-text">${question.question}</h3>
+          </div>
+          <div class="quiz-options">
+            <div class="image-options">
+              ${imagesHTML}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createMatchPairsQuestion(question, index) {
+      // Get user answers for this question
+      const userAnswer = userAnswers[index] || {};
+      
+      // Create shuffled arrays for left and right items
+      const leftItems = question.pairs.map((pair, i) => ({
+        id: `left-${i}`,
+        text: pair.left,
+        index: i,
+        matched: userAnswer[i] !== undefined
+      }));
+      
+      let rightItems = question.pairs.map((pair, i) => ({
+        id: `right-${i}`,
+        text: pair.right,
+        index: i,
+        matched: Object.values(userAnswer).includes(i)
+      }));
+      
+      // Shuffle right items
+      rightItems = rightItems.sort(() => Math.random() - 0.5);
+      
+      let leftItemsHTML = "";
+      leftItems.forEach(item => {
+        leftItemsHTML += `
+          <div class="match-item ${item.matched ? 'matched' : ''}" data-side="left" data-index="${item.index}">
+            ${item.text}
+          </div>
+        `;
+      });
+      
+      let rightItemsHTML = "";
+      rightItems.forEach(item => {
+        rightItemsHTML += `
+          <div class="match-item ${item.matched ? 'matched' : ''}" data-side="right" data-index="${item.index}">
+            ${item.text}
+          </div>
+        `;
+      });
+      
+      return `
+        <div class="quiz-card">
+          <span class="question-counter">Question ${index + 1}/${quizQuestions.length}</span>
+          <div class="quiz-question">
+            <h3 class="question-text">${question.question}</h3>
+          </div>
+          <div class="quiz-options">
+            <div class="match-container" data-question-index="${index}">
+              <div class="match-column left-column">
+                ${leftItemsHTML}
+              </div>
+              <div class="match-column right-column">
+                ${rightItemsHTML}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createFossilAssemblyQuestion(question, index) {
+      const userAnswer = userAnswers[index] || {};
+      
+      let partsHTML = "";
+      question.parts.forEach(part => {
+        const position = userAnswer[part.id] || { x: 0, y: 0 };
+        const isPlaced = userAnswer[part.id] !== undefined;
+        
+        partsHTML += `
+          <div class="fossil-part ${isPlaced ? 'placed' : ''}" data-part-id="${part.id}" style="${isPlaced ? `left: ${position.x}px; top: ${position.y}px;` : ''}">
+            <img src="${part.image}" alt="${part.id}" draggable="true">
+          </div>
+        `;
+      });
+      
+      return `
+        <div class="quiz-card">
+          <span class="question-counter">Question ${index + 1}/${quizQuestions.length}</span>
+          <div class="quiz-question">
+            <h3 class="question-text">${question.question}</h3>
+          </div>
+          <div class="quiz-options">
+            <div class="fossil-assembly">
+              <div class="fossil-target">
+                <img src="${question.targetImage}" alt="Skeleton outline">
+                ${partsHTML}
+              </div>
+              <div class="fossil-parts-tray">
+                <!-- Parts will be here if not placed -->
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addQuestionEventListeners(question) {
+      switch(question.type) {
+        case "multiple-choice":
+          addMultipleChoiceListeners();
+          break;
+        case "timeline":
+          addTimelineListeners();
+          break;
+        case "image-selection":
+          addImageSelectionListeners();
+          break;
+        case "match-pairs":
+          addMatchPairsListeners();
+          break;
+        case "fossil-assembly":
+          addFossilAssemblyListeners();
+          break;
+      }
+    }
+
+    function addMultipleChoiceListeners() {
+      const options = quizContent.querySelectorAll('.option-item');
+      options.forEach(option => {
+        option.addEventListener('click', function() {
+          const selectedIndex = parseInt(this.dataset.index);
+          
+          // Remove selected class from all options
+          options.forEach(opt => opt.classList.remove('selected'));
+          
+          // Add selected class to clicked option
+          this.classList.add('selected');
+          
+          // Save answer
+          userAnswers[currentQuestionIndex] = selectedIndex;
+        });
+      });
+    }
+
+    function addTimelineListeners() {
+      const timelineSlider = quizContent.querySelector('.timeline-slider');
+      const timelineHandle = quizContent.querySelector('.timeline-handle');
+      const timelineValue = quizContent.querySelector('.timeline-value');
+      const question = quizQuestions[currentQuestionIndex];
+      
+      let isDragging = false;
+      
+      timelineHandle.addEventListener('mousedown', () => {
+        isDragging = true;
+      });
+      
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        
+        const rect = timelineSlider.getBoundingClientRect();
+        let position = (e.clientX - rect.left) / rect.width;
+        position = Math.max(0, Math.min(position, 1));
+        
+        const value = Math.round(question.min + position * (question.max - question.min));
+        
+        timelineHandle.style.left = `${position * 100}%`;
+        timelineHandle.dataset.value = value;
+        timelineValue.textContent = `${value} ${question.unit}`;
+        
+        userAnswers[currentQuestionIndex] = value;
+      });
+      
+      document.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+      
+      // Click on timeline to set position
+      timelineSlider.addEventListener('click', (e) => {
+        const rect = timelineSlider.getBoundingClientRect();
+        let position = (e.clientX - rect.left) / rect.width;
+        position = Math.max(0, Math.min(position, 1));
+        
+        const value = Math.round(question.min + position * (question.max - question.min));
+        
+        timelineHandle.style.left = `${position * 100}%`;
+        timelineHandle.dataset.value = value;
+        timelineValue.textContent = `${value} ${question.unit}`;
+        
+        userAnswers[currentQuestionIndex] = value;
+      });
+    }
+
+    function addImageSelectionListeners() {
+      const imageOptions = quizContent.querySelectorAll('.image-option');
+      
+      imageOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          const selectedIndex = parseInt(this.dataset.index);
+          
+          // Remove selected class from all options
+          imageOptions.forEach(opt => opt.classList.remove('selected'));
+          
+          // Add selected class to clicked option
+          this.classList.add('selected');
+          
+          // Save answer
+          userAnswers[currentQuestionIndex] = selectedIndex;
+        });
+      });
+    }
+
+    function addMatchPairsListeners() {
+      const matchContainer = quizContent.querySelector('.match-container');
+      let selectedLeft = null;
+      
+      // Get all match items
+      const leftItems = matchContainer.querySelectorAll('.match-item[data-side="left"]');
+      const rightItems = matchContainer.querySelectorAll('.match-item[data-side="right"]');
+      
+      // If no answer exists for this question, create empty object
+      if (!userAnswers[currentQuestionIndex]) {
+        userAnswers[currentQuestionIndex] = {};
+      }
+      
+      // Add click listeners to left items
+      leftItems.forEach(item => {
+        item.addEventListener('click', function() {
+          if (this.classList.contains('matched')) return;
+          
+          // Remove selected class from all left items
+          leftItems.forEach(left => left.classList.remove('selected'));
+          
+          // Add selected class to clicked item
+          this.classList.add('selected');
+          selectedLeft = this;
+        });
+      });
+      
+      // Add click listeners to right items
+      rightItems.forEach(item => {
+        item.addEventListener('click', function() {
+          if (this.classList.contains('matched')) return;
+          if (!selectedLeft) return;
+          
+          const leftIndex = parseInt(selectedLeft.dataset.index);
+          const rightIndex = parseInt(this.dataset.index);
+          
+          // Mark both items as matched
+          selectedLeft.classList.add('matched');
+          selectedLeft.classList.remove('selected');
+          this.classList.add('matched');
+          
+          // Save the match
+          userAnswers[currentQuestionIndex][leftIndex] = rightIndex;
+          
+          // Clear selected left
+          selectedLeft = null;
+        });
+      });
+    }
+
+    function addFossilAssemblyListeners() {
+      const fossilTarget = quizContent.querySelector('.fossil-target');
+      const fossilParts = quizContent.querySelectorAll('.fossil-part');
+      const tray = quizContent.querySelector('.fossil-parts-tray');
+      
+      // Move unplaced parts to the tray
+      fossilParts.forEach(part => {
+        if (!part.classList.contains('placed')) {
+          tray.appendChild(part);
+        }
+      });
+      
+      // Make parts draggable
+      fossilParts.forEach(part => {
+        const partId = part.dataset.partId;
+        let isDragging = false;
+        let offsetX, offsetY;
+        
+        // Initialize userAnswers for this question if needed
+        if (!userAnswers[currentQuestionIndex]) {
+          userAnswers[currentQuestionIndex] = {};
+        }
+        
+        part.addEventListener('mousedown', function(e) {
+          isDragging = true;
+          
+          // Calculate the offset from the mouse to the top-left corner of the part
+          const rect = this.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+          
+          // Bring to front
+          this.style.zIndex = '100';
+          
+          // Remove from tray if it's there
+          if (this.parentElement === tray) {
+            fossilTarget.appendChild(this);
+          }
+        });
+        
+        document.addEventListener('mousemove', function(e) {
+          if (!isDragging) return;
+          
+          // Calculate new position
+          const targetRect = fossilTarget.getBoundingClientRect();
+          const x = e.clientX - targetRect.left - offsetX;
+          const y = e.clientY - targetRect.top - offsetY;
+          
+          // Set new position
+          part.style.left = `${x}px`;
+          part.style.top = `${y}px`;
+        });
+        
+        document.addEventListener('mouseup', function() {
+          if (!isDragging) return;
+          isDragging = false;
+          
+          // Reset z-index
+          part.style.zIndex = '';
+          
+          // Check if part is within the target area
+          const targetRect = fossilTarget.getBoundingClientRect();
+          const partRect = part.getBoundingClientRect();
+          const partCenterX = partRect.left + partRect.width / 2;
+          const partCenterY = partRect.top + partRect.height / 2;
+          
+          if (
+            partCenterX >= targetRect.left &&
+            partCenterX <= targetRect.right &&
+            partCenterY >= targetRect.top &&
+            partCenterY <= targetRect.bottom
+          ) {
+            // Part is placed on the target
+            part.classList.add('placed');
+            
+            // Save position relative to target
+            const x = parseFloat(part.style.left);
+            const y = parseFloat(part.style.top);
+            userAnswers[currentQuestionIndex][partId] = { x, y };
+          } else {
+            // Part is outside the target, move it back to the tray
+            tray.appendChild(part);
+            part.classList.remove('placed');
+            part.style.left = '';
+            part.style.top = '';
+            
+            // Remove from answers
+            if (userAnswers[currentQuestionIndex][partId]) {
+              delete userAnswers[currentQuestionIndex][partId];
+            }
+          }
+        });
+      });
+    }
+
+    function updateNavigationButtons() {
+      // Show/hide Previous button
+      if (currentQuestionIndex === 0) {
+        prevButton.style.visibility = 'hidden';
+      } else {
+        prevButton.style.visibility = 'visible';
+      }
+      
+      // Update Next button text for last question
+      if (currentQuestionIndex === quizQuestions.length - 1) {
+        nextButton.textContent = 'Finish Quiz';
+      } else {
+        nextButton.textContent = 'Next Question';
+      }
+    }
+
+    function updateProgress() {
+      const progress = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+      progressBar.style.width = `${progress}%`;
+    }
+
+    function goToPreviousQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        updateProgress();
+      }
+    }
+
+    function goToNextQuestion() {
+      if (currentQuestionIndex < quizQuestions.length - 1) {
+        // Move to next question
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        updateProgress();
+      } else {
+        // Last question, finish quiz
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      quizCompleted = true;
+      calculateScore();
+      displayResults();
+    }
+
+    function calculateScore() {
+      score = 0;
+      
+      quizQuestions.forEach((question, index) => {
+        const userAnswer = userAnswers[index];
+        
+        if (userAnswer === undefined) return;
+        
+        switch (question.type) {
+          case "multiple-choice":
+          case "image-selection":
+            if (userAnswer === question.correctAnswer) {
+              score++;
+            }
+            break;
+          case "timeline":
+            if (Math.abs(userAnswer - question.correctAnswer) <= question.tolerance) {
+              score++;
+            }
+            break;
+          case "match-pairs":
+            let allCorrect = true;
+            for (let i = 0; i < question.pairs.length; i++) {
+              if (userAnswer[i] !== i) {
+                allCorrect = false;
+                break;
+              }
+            }
+            if (allCorrect) {
+              score++;
+            }
+            break;
+          case "fossil-assembly":
+            let allPartsCorrect = true;
+            question.parts.forEach(part => {
+              if (!userAnswer[part.id]) {
+                allPartsCorrect = false;
+                return;
+              }
+              
+              const userX = userAnswer[part.id].x;
+              const userY = userAnswer[part.id].y;
+              const correctX = part.correctPosition.x;
+              const correctY = part.correctPosition.y;
+              
+              const distance = Math.sqrt(
+                Math.pow(userX - correctX, 2) + Math.pow(userY - correctY, 2)
+              );
+              
+              if (distance > question.tolerance) {
+                allPartsCorrect = false;
+              }
+            });
+            
+            if (allPartsCorrect) {
+              score++;
+            }
+            break;
+        }
+      });
+    }
+
+    function displayResults() {
+      const percentage = Math.round((score / quizQuestions.length) * 100);
+      
+      let resultHTML = `
+        <div class="quiz-result">
+          <h2>Quiz Completed!</h2>
+          <div class="score-display">
+            <div class="score-circle">
+              <span class="score-value">${score}/${quizQuestions.length}</span>
+              <span class="score-percent">${percentage}%</span>
+            </div>
+          </div>
+          <div class="result-message">
+            ${getResultMessage(percentage)}
+          </div>
+          <button id="review-btn" class="btn-review">Review Answers</button>
+          <button id="restart-btn" class="btn-restart">Restart Quiz</button>
+        </div>
+      `;
+      
+      quizContent.innerHTML = resultHTML;
+      
+      // Update navigation
+      nextButton.style.display = 'none';
+      prevButton.style.display = 'none';
+      
+      // Show achievement if score is high
+      if (percentage >= 80) {
+        achievementBanner.style.display = 'flex';
+        setTimeout(() => {
+          achievementBanner.classList.add('show');
+        }, 500);
+        
+        setTimeout(() => {
+          achievementBanner.classList.remove('show');
+        }, 5000);
+      }
+      
+      // Add event listeners to buttons
+      document.getElementById('review-btn').addEventListener('click', reviewAnswers);
+      document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+    }
+
+    function getResultMessage(percentage) {
+      if (percentage >= 90) {
+        return "Congratulations! You're a true paleontology expert!";
+      } else if (percentage >= 70) {
+        return "Great job! You know your extinct species very well.";
+      } else if (percentage >= 50) {
+        return "Good effort! You have a solid understanding of ancient creatures.";
+      } else {
+        return "Thanks for taking the quiz! Consider learning more about these fascinating extinct species.";
+      }
+    }
+
+    function reviewAnswers() {
+      // Implementation for reviewing answers
+      currentQuestionIndex = 0;
+      loadQuestionWithExplanation(currentQuestionIndex);
+      
+      // Show navigation
+      nextButton.style.display = 'block';
+      prevButton.style.display = 'block';
+      nextButton.textContent = 'Next Question';
+      updateNavigationButtons();
+    }
+
+    function loadQuestionWithExplanation(index) {
+      loadQuestion(index);
+      
+      const question = quizQuestions[index];
+      const userAnswer = userAnswers[index];
+      
+      let explanationHTML = `
+        <div class="question-explanation">
+          <h4>Explanation:</h4>
+          <p>${question.explanation}</p>
+        </div>
+      `;
+      
+      // Insert explanation after the quiz options
+      const quizOptions = quizContent.querySelector('.quiz-options');
+      quizOptions.insertAdjacentHTML('afterend', explanationHTML);
+      
+      // Highlight correct answer and user's answer
+      highlightAnswers(question, userAnswer);
+    }
+
+    function highlightAnswers(question, userAnswer) {
+      switch (question.type) {
+        case "multiple-choice":
+        case "image-selection":
+          const options = quizContent.querySelectorAll('.option-item, .image-option');
+          
+          options.forEach((option, index) => {
+            if (index === question.correctAnswer) {
+              option.classList.add('correct');
+            } else if (index === userAnswer && index !== question.correctAnswer) {
+              option.classList.add('incorrect');
+            }
+          });
+          break;
+        
+        case "timeline":
+          // Add a marker for correct answer
+          const timelineSlider = quizContent.querySelector('.timeline-slider');
+          const correctPosition = ((question.correctAnswer - question.min) / (question.max - question.min)) * 100;
+          
+          const correctMarker = document.createElement('div');
+          correctMarker.className = 'correct-marker';
+          correctMarker.style.left = `${correctPosition}%`;
+          correctMarker.setAttribute('title

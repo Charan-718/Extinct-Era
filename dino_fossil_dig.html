@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fossil Dig</title>
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font: Creepster -->
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <script src="dino_navbar.js"></script>
+    <link href="dino_fossil_dig.css" rel="stylesheet">
+
+</head>
+
+<body class="page-bg">
+  <div class="container py-5">
+    <!-- Page Header -->
+    <h1 class="page-header">Fossil Dig Experience</h1>
+    
+    <!-- Search Section -->
+    <div class="search-container">
+      <h3 class="search-header">Discover Ancient Remains</h3>
+      <input type="text" id="search-input" class="search-input" placeholder="Search fossil by species name, location, or era...">
+    </div>
+    
+    <!-- Results Container for Search -->
+    <div id="results-container" style="display: none;">
+      <!-- Search results will populate here -->
+    </div>
+    
+    <!-- All Fossils Display -->
+    <div class="row" id="fossils-container">
+      <!-- Fossil cards will be dynamically generated here -->
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </div>
+  <script type="module" src="dino_fossil_dig.js"></script>
+</body>
+</html>

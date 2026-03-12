@@ -1,0 +1,157 @@
+Species_Name,Years_Lived (Million Years),Extinction_Cause
+Tyrannosaurus Rex,68,Asteroid Impact
+Tyrannosaurus Rex,70,Climate Change
+Tyrannosaurus Rex,72,Natural Disaster
+Triceratops,66,Asteroid Impact
+Triceratops,68,Climate Change
+Triceratops,67,Predation
+Velociraptor,75,Asteroid Impact
+Velociraptor,77,Human Impact
+Velociraptor,74,Natural Disaster
+Spinosaurus,112,Climate Change
+Spinosaurus,115,Asteroid Impact
+Spinosaurus,110,Disease
+Megalodon,23,Climate Change
+Megalodon,24,Human Impact
+Megalodon,25,Natural Disaster
+Dodo,0.005,Human Impact
+Dodo,0.006,Predation
+Dodo,0.007,Disease
+Woolly Mammoth,0.4,Human Impact
+Woolly Mammoth,0.45,Climate Change
+Woolly Mammoth,0.5,Natural Disaster
+Smilodon,2,Natural Disaster
+Smilodon,2.1,Human Impact
+Smilodon,2.2,Disease
+Quagga,0.002,Human Impact
+Quagga,0.003,Disease
+Quagga,0.004,Climate Change
+Thylacine,0.001,Human Impact
+Thylacine,0.002,Disease
+Thylacine,0.0015,Predation
+Steller’s Sea Cow,0.002,Human Impact
+Steller’s Sea Cow,0.003,Climate Change
+Steller’s Sea Cow,0.0025,Disease
+Passenger Pigeon,0.002,Human Impact
+Passenger Pigeon,0.003,Disease
+Passenger Pigeon,0.0025,Predation
+Irish Elk,0.007,Climate Change
+Irish Elk,0.008,Human Impact
+Irish Elk,0.006,Natural Disaster
+Plesiosaur,200,Asteroid Impact
+Plesiosaur,205,Climate Change
+Plesiosaur,198,Natural Disaster
+Ichthyosaur,250,Climate Change
+Ichthyosaur,255,Asteroid Impact
+Ichthyosaur,248,Predation
+Mosasaurus,82,Asteroid Impact
+Mosasaurus,84,Climate Change
+Mosasaurus,81,Disease
+Dimetrodon,295,Climate Change
+Dimetrodon,298,Natural Disaster
+Dimetrodon,292,Predation
+Archelon,80,Climate Change
+Archelon,82,Natural Disaster
+Archelon,78,Asteroid Impact
+Dunkleosteus,358,Natural Disaster
+Dunkleosteus,360,Climate Change
+Dunkleosteus,355,Predation
+Titanoboa,60,Climate Change
+Titanoboa,62,Natural Disaster
+Titanoboa,59,Disease
+Basilosaurus,40,Climate Change
+Basilosaurus,42,Predation
+Basilosaurus,38,Natural Disaster
+Giant Moa,0.002,Human Impact
+Giant Moa,0.003,Predation
+Giant Moa,0.0025,Disease
+Great Auk,0.002,Human Impact
+Great Auk,0.003,Climate Change
+Great Auk,0.0025,Disease
+Haast’s Eagle,0.002,Human Impact
+Haast’s Eagle,0.003,Predation
+Haast’s Eagle,0.0025,Disease
+Caspian Tiger,0.001,Human Impact
+Caspian Tiger,0.0015,Climate Change
+Caspian Tiger,0.0012,Disease
+Baiji River Dolphin,0.001,Human Impact
+Baiji River Dolphin,0.002,Climate Change
+Baiji River Dolphin,0.0015,Disease
+Xenacanthus,360,Natural Disaster
+Xenacanthus,362,Climate Change
+Xenacanthus,358,Disease
+Hallucigenia,500,Natural Disaster
+Hallucigenia,502,Climate Change
+Hallucigenia,498,Disease
+Tylosaurus,85,Asteroid Impact
+Tylosaurus,88,Climate Change
+Tylosaurus,84,Disease
+Therizinosaurus,70,Asteroid Impact
+Therizinosaurus,72,Climate Change
+Therizinosaurus,68,Natural Disaster
+Megatherium,3,Climate Change
+Megatherium,3.2,Human Impact
+Megatherium,2.8,Natural Disaster
+Cave Bear,1.5,Climate Change
+Cave Bear,1.6,Human Impact
+Cave Bear,1.4,Disease
+Brontosaurus,156,Asteroid Impact
+Brontosaurus,158,Climate Change
+Brontosaurus,154,Natural Disaster
+Deinonychus,115,Asteroid Impact
+Deinonychus,118,Climate Change
+Deinonychus,113,Disease
+Pteranodon,85,Asteroid Impact
+Pteranodon,87,Climate Change
+Pteranodon,84,Natural Disaster
+Quetzalcoatlus,66,Asteroid Impact
+Quetzalcoatlus,68,Climate Change
+Quetzalcoatlus,64,Disease
+Aurochs,0.005,Human Impact
+Aurochs,0.006,Climate Change
+Aurochs,0.004,Disease
+Macrauchenia,7,Climate Change
+Macrauchenia,7.2,Human Impact
+Macrauchenia,6.8,Natural Disaster
+Megaloceros,0.008,Climate Change
+Megaloceros,0.009,Human Impact
+Megaloceros,0.007,Disease
+Ambulocetus,50,Climate Change
+Ambulocetus,52,Natural Disaster
+Ambulocetus,48,Disease
+Arthropleura,300,Natural Disaster
+Arthropleura,302,Climate Change
+Arthropleura,298,Disease
+Platybelodon,12,Climate Change
+Platybelodon,13,Human Impact
+Platybelodon,11,Natural Disaster
+Gastornis,56,Climate Change
+Gastornis,58,Natural Disaster
+Gastornis,55,Disease
+Gigantopithecus,0.002,Human Impact
+Gigantopithecus,0.003,Climate Change
+Gigantopithecus,0.0025,Disease
+Terror Birds,50,Climate Change
+Terror Birds,52,Natural Disaster
+Terror Birds,48,Disease
+Pterodaustro,105,Asteroid Impact
+Pterodaustro,108,Climate Change
+Pterodaustro,103,Disease
+Hyaenodon,45,Climate Change
+Hyaenodon,47,Natural Disaster
+Hyaenodon,44,Disease
+Sivatherium,1.5,Climate Change
+Sivatherium,1.6,Human Impact
+Sivatherium,1.4,Natural Disaster
+Pontolis,10,Climate Change
+Pontolis,12,Natural Disaster
+Pontolis,9,Disease
+Beelzebufo,70,Climate Change
+Beelzebufo,72,Natural Disaster
+Beelzebufo,68,Disease
+Ophthalmosaurus,165,Asteroid Impact
+Ophthalmosaurus,168,Climate Change
+Ophthalmosaurus,162,Natural Disaster
+Daeodon,23,Climate Change
+Daeodon,25,Natural Disaster
+Daeodon,21,Disease

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extinct Species Predictor</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    
+    <!-- Google Font: Creepster -->
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet"> -->
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=creepster">
+    <link rel="icon" type="image/x-icon" href="static/favicon.ico">
+
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <script src="dino_navbar.js"></script>
+    <style>
+        body{
+        background-color: #f5e6cc !important;/*#eae2b7*/
+        }
+        .predict-btn{
+            background-image: linear-gradient(120deg,#780000, #bc6c25, #6c584c,#006400,#598241,#004b23, #64b5f6,#1565c0,#2196f3);
+        }
+    .form-control, .form-select {
+        border: 2px solid #e63946;
+        color: red;
+        box-shadow: 0 2px 8px #c1121f;
+    }
+    .form-control::placeholder {
+        color: red;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #e63946;
+        box-shadow: 0 2px 12px #c1121f;
+    }
+    #speciesImageContainer img{
+        border-radius: 10px;
+        transition: 0.6s;
+    }
+    #speciesImageContainer img:hover{
+        transform: translateZ(20px) translateY(-36px);
+        scale: 1.5;
+        box-shadow: 0 10px 12px #c1121f;
+    }
+    </style>
+</head>
+<body class="page-bg">
+    <div class="container mt-5">
+        <div class="row">
+            <h1 class="text-center mb-4">Extinct Species Predictor</h1>
+    
+            <div class="d-flex flex-row justify-content-between">
+                <!-- Years Lived Input -->
+                <div class="col-lg-4 m-3">
+                    <label for="years_lived" class="form-label">Years Lived (Million Years):</label>
+                    <input type="number" id="years_lived" class="form-control" step="1" placeholder="Enter years lived">
+                </div>
+    
+                <!-- Extinction Reason Dropdown -->
+                <div class="col-lg-4 m-3">
+                    <label for="extinction_reason" class="form-label">Extinction Reason:</label>
+                    <select id="extinction_reason" class="form-select">
+                        <option value="Asteroid Impact">Asteroid Impact</option>
+                        <option value="Climate Change">Climate Change</option>
+                        <option value="Human Impact">Human Impact</option>
+                        <option value="Natural Disaster">Natural Disaster</option>
+                        <option value="Predation">Predation</option>
+                        <option value="Disease">Disease</option>
+                    </select>
+                </div>
+            </div>
+    
+            <button class="btn btn-danger w-100" onclick="predictSpecies()">Predict</button>
+    
+            <div class="mt-4 text-center">
+                <h2 id="result" class="text-success"></h2>
+                <div id="loading" class="text-muted" style="display: none;">Predicting...</div>
+                <div id="speciesImageContainer"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- <script>
+        async function predictSpecies() {
+    const yearsLived = document.getElementById("years_lived").value;
+    const extinctionReason = document.getElementById("extinction_reason").value;
+    const resultElement = document.getElementById("result");
+    const loadingElement = document.getElementById("loading");
+
+    resultElement.innerText = "";
+    loadingElement.style.display = "block";
+
+    const data = {
+        years_lived: parseFloat(yearsLived),
+        extinction_reason: extinctionReason
+    };
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        loadingElement.style.display = "none";
+
+        if (!response.ok) {
+            throw new Error("Error predicting species");
+        }
+
+        const result = await response.json();
+        console.log("🔹 API Response:", JSON.stringify(result, null, 2));
+console.table(result);
+
+
+        resultElement.innerHTML = `
+            <h3>Predicted Species: <span class="text-primary">${result.predicted_species}</span></h3>
+            <h3>Predicted Habitat: <span class="text-info">${result.predicted_habitat}</span></h3>
+        `;
+    } catch (error) {
+        loadingElement.style.display = "none";
+        resultElement.innerHTML = "<h3 class='text-danger'>Prediction failed! Try again.</h3>";
+        console.error(error);
+    }
+}
+
+    </script> -->
+
+
+
+    <script>
+        async function predictSpecies() {
+    const yearsLived = document.getElementById("years_lived").value;
+    const extinctionReason = document.getElementById("extinction_reason").value;
+    const resultElement = document.getElementById("result");
+    const loadingElement = document.getElementById("loading");
+
+    resultElement.innerText = "";
+    loadingElement.style.display = "block";
+
+    const data = {
+        years_lived: parseFloat(yearsLived),
+        extinction_reason: extinctionReason
+    };
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        loadingElement.style.display = "none";
+
+        if (!response.ok) {
+            throw new Error("Error predicting species");
+        }
+
+        const result = await response.json();
+        console.log("🔹 API Response:", JSON.stringify(result, null, 2));
+        console.table(result);
+
+        resultElement.innerHTML = `
+            <h3>Predicted Species: <span class="text-primary">${result.predicted_species}</span></h3>
+            <h3>Predicted Habitat: <span class="text-info">${result.predicted_habitat}</span></h3>
+        `;
+
+        // Dynamically import and call displaySpeciesImage
+        if (result.predicted_species) {
+            import("./display_species_image.js")
+                .then(module => module.displaySpeciesImage(result.predicted_species))
+                .catch(err => console.error("❌ Error loading image module:", err));
+        }
+
+    } catch (error) {
+        loadingElement.style.display = "none";
+        resultElement.innerHTML = "<h3 class='text-danger'>Prediction failed! Try again.</h3>";
+        console.error(error);
+    }
+}
+
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

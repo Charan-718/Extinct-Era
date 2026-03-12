@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Species</title>
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font: Creepster -->
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <link href="css/animal_searchbar.css" rel="stylesheet">
+    <link href="css/dino_land_species.css" rel="stylesheet">
+
+    <script src="dino_navbar.js"></script>
+    <style>
+      body{
+        background-color: #f5e6cc !important; /*#eae2b7*/
+      }
+      .species-info-div {
+        color: white;
+        background-image: linear-gradient(135deg, #780000, #bc6c25, #6c584c);
+      }
+      .species-info-div-2{
+        background-color: #f4a261;
+        color: white;
+      }
+    </style>
+
+  </head>
+<body class="page-bg">
+  <div class="container pl-5 pr-5">
+    <div class="row g-4" id="everySpecies">
+      
+      <h1 class="col-lg-4 species-heading mt-5 mb-2">Land Species</h1>
+      <div class="col-lg-6 search-wrapper mt-5 mb-2">
+        <input type="text" class="form-control" id="search-input" placeholder="Search for species..." aria-label="Search">
+      </div>
+
+        <!-- <div class="each-species" id="eachSpecies">
+            <div class="species-info-div">
+                <div class="species-info-div-2 d-flex flex-column p-3">
+                  <div class="right-info" style="text-align: right; margin-right: 50px;">
+                    <h1> <span>Name:</span> Spinosaurus</h1>
+                    <h5 style="margin-right: 15px;"> <span>TimeLine:</span> 240000BC-120000BC</h5>
+                </div>
+                <p><span>Extinction Cause: </span>Asteroid</p>
+                </div>
+            </div>
+            <img class="species-img-div" src="dino-imgs/spinosaurus-img.jpg">
+        </div> -->
+    </div>
+
+    <div id="results-container">
+      <!-- Search results will be populated here by JavaScript -->
+  </div>
+  </div>
+
+  <script type="module" src="dino_land_species.js"></script>
+  <!-- <script type="module" src="duplicate.js"></script> -->
+  <script type="module" src="land_species_data.js"></script>
+</body>
+</html>
